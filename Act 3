@@ -1,0 +1,65 @@
+public class Estudiante {
+    protected String nombre;
+    protected int edad;
+    protected String carrera;
+
+    public Estudiante(String nombre, int edad, String carrera) {
+        this.nombre = nombre;
+        this.edad = edad;
+        this.carrera = carrera;
+    }
+
+    public void mostrarInfo() {
+        System.out.println("Nombre: " + nombre + ", Edad: " + edad + ", Carrera: " + carrera);
+    }
+
+    public void cambiarCarrera(String nuevaCarrera) {
+        this.carrera = nuevaCarrera;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        EstudianteLicenciatura e1 = new EstudianteLicenciatura("Ana", 20, "Ingeniería en Software", 3);
+        EstudiantePosgrado e2 = new EstudiantePosgrado("Luis", 25, "Ciencias de la Computación", "Inteligencia Artificial");
+
+        e1.mostrarInfo();
+        e2.mostrarInfo();
+
+        e2.presentarTesis();
+    }
+}
+// Subclase para estudiantes de licenciatura
+public class EstudianteLicenciatura extends Estudiante {
+    private int semestre;
+
+    public EstudianteLicenciatura(String nombre, int edad, String carrera, int semestre) {
+        super(nombre, edad, carrera); // reutiliza constructor de la clase base
+        this.semestre = semestre;
+    }
+
+    @Override
+    public void mostrarInfo() {
+        super.mostrarInfo(); // llama al método de la clase base
+        System.out.println("Semestre: " + semestre);
+    }
+}
+
+// Subclase para estudiantes de posgrado
+public class EstudiantePosgrado extends Estudiante {
+    private String lineaInvestigacion;
+
+    public EstudiantePosgrado(String nombre, int edad, String carrera, String lineaInvestigacion) {
+        super(nombre, edad, carrera);
+        this.lineaInvestigacion = lineaInvestigacion;
+    }
+
+    @Override
+    public void mostrarInfo() {
+        super.mostrarInfo();
+        System.out.println("Línea de investigación: " + lineaInvestigacion);
+    }
+
+    public void presentarTesis() {
+        System.out.println(nombre + " está presentando su tesis en " + lineaInvestigacion);
+    }
+}
